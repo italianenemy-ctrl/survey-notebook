@@ -1,0 +1,1004 @@
+:root {
+  color-scheme: light;
+  --paper: #f2f6f4;
+  --paper-strong: #ffffff;
+  --ink: #152523;
+  --muted: #5c6d6b;
+  --line: #c7d5cf;
+  --line-soft: #e0e9e4;
+  --accent: #0f4c4b;
+  --accent-strong: #093b3a;
+  --signal: #d69d23;
+  --blue: #266b87;
+  --danger: #a83c35;
+  --shadow: 0 12px 28px rgba(21, 37, 35, 0.12);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101b1a;
+  --paper-strong: #172725;
+  --ink: #eef7f3;
+  --muted: #afc3bc;
+  --line: #38544e;
+  --line-soft: #29413d;
+  --accent: #48a68f;
+  --accent-strong: #287362;
+  --signal: #f0b53f;
+  --blue: #69b7d6;
+  --danger: #e26b64;
+  --shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(15, 76, 75, 0.055) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(180deg, rgba(15, 76, 75, 0.055) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--paper);
+}
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: end start;
+  padding: max(28px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+  color: #ffffff;
+  background:
+    linear-gradient(90deg, rgba(6, 38, 37, 0.97) 0%, rgba(6, 38, 37, 0.78) 47%, rgba(6, 38, 37, 0.12) 100%),
+    url("./leica-ts16.jpg") center / cover;
+  opacity: 1;
+  transition: opacity 360ms ease, visibility 360ms ease;
+}
+
+.splash-screen.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.splash-copy {
+  display: grid;
+  gap: 8px;
+  width: min(470px, 100%);
+}
+
+.splash-copy p,
+.splash-copy span {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.splash-copy h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3.4rem);
+  line-height: 1;
+}
+
+.splash-copy span {
+  color: var(--signal);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.splash-progress {
+  display: block;
+  width: min(210px, 62%);
+  height: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.splash-progress::after {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--signal);
+  animation: splash-progress 740ms ease-in-out infinite;
+  content: "";
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1180px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  background: rgba(250, 253, 251, 0.7);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.62), 0 22px 60px rgba(21, 37, 35, 0.08);
+  backdrop-filter: blur(18px) saturate(118%);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 112px;
+  gap: 10px;
+  align-items: center;
+  padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+  background: rgba(242, 246, 244, 0.76);
+  border-bottom: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(20px) saturate(130%);
+}
+
+#themeToggle {
+  position: static;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+}
+
+#searchButton {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.theme-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  transition: transform 220ms ease;
+}
+
+#themeToggle:active .theme-icon {
+  transform: rotate(130deg) scale(0.88);
+}
+
+.theme-icon::before {
+  color: var(--accent-strong);
+  font-size: 1.45rem;
+  line-height: 1;
+  content: "\263e";
+}
+
+:root[data-theme="dark"] .theme-icon::before {
+  color: var(--signal);
+  content: "\2600";
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.maker-credit {
+  margin: 3px 0 0;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+:root[data-theme="dark"] .app-shell {
+  background: rgba(16, 27, 26, 0.92);
+}
+
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .action-bar {
+  background: rgba(16, 27, 26, 0.96);
+}
+
+:root[data-theme="dark"] .search-panel,
+:root[data-theme="dark"] .icon-button,
+:root[data-theme="dark"] .row,
+:root[data-theme="dark"] .chip,
+:root[data-theme="dark"] .secondary,
+:root[data-theme="dark"] .empty-state {
+  background: #172725;
+}
+
+:root[data-theme="dark"] .search-panel input,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field textarea,
+:root[data-theme="dark"] .small-button,
+:root[data-theme="dark"] .coord {
+  background: #0d1716;
+}
+
+:root[data-theme="dark"] .measure-number {
+  background: #15342f;
+  border-color: #3f7669;
+}
+
+:root[data-theme="dark"] .empty-state.instrument-backdrop {
+  background:
+    linear-gradient(90deg, rgba(7, 36, 35, 0.97) 0%, rgba(7, 36, 35, 0.78) 48%, rgba(7, 36, 35, 0.14) 100%),
+    url("./leica-ts16.jpg") center / cover;
+}
+
+.eyebrow::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 7px 0 1px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px rgba(214, 157, 35, 0.16);
+  content: "";
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 4px 12px rgba(21, 37, 35, 0.05);
+  font-weight: 800;
+  font-size: 1.7rem;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.icon-button:active,
+.small-button:active,
+.secondary:active {
+  transform: scale(0.96);
+}
+
+.icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.search-panel {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(16px) saturate(125%);
+}
+
+.search-panel input,
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.82);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.content {
+  padding: 16px 14px 98px;
+}
+
+.content > * {
+  animation: material-rise 240ms ease both;
+}
+
+.home-hero {
+  display: grid;
+  min-height: 300px;
+  margin: -16px -14px 22px;
+  padding: 30px 14px;
+  align-items: end;
+  border-bottom: 1px solid rgba(101, 148, 135, 0.66);
+  color: #ffffff;
+  background:
+    linear-gradient(90deg, rgba(7, 50, 49, 0.96) 0%, rgba(7, 50, 49, 0.8) 45%, rgba(7, 50, 49, 0.18) 100%),
+    url("./leica-ts16.jpg") center / cover;
+}
+
+.home-hero-copy {
+  width: min(560px, 100%);
+}
+
+.home-kicker,
+.section-heading p {
+  margin: 0 0 6px;
+  color: var(--signal);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.home-hero h2 {
+  max-width: 420px;
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.65rem);
+  line-height: 1.05;
+}
+
+.home-hero p:not(.home-kicker) {
+  max-width: 420px;
+  margin: 10px 0 18px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.home-primary {
+  min-width: min(250px, 100%);
+}
+
+.home-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0 0 28px;
+}
+
+.summary-item {
+  display: grid;
+  gap: 2px;
+  min-height: 92px;
+  padding: 13px;
+  align-content: center;
+  border: 1px solid rgba(199, 213, 207, 0.8);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 8px 20px rgba(21, 37, 35, 0.06);
+  backdrop-filter: blur(16px) saturate(122%);
+}
+
+.summary-item span {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.summary-item strong {
+  color: var(--accent-strong);
+  font-size: 1.7rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-recent {
+  display: grid;
+  gap: 12px;
+}
+
+.section-heading {
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.22rem;
+}
+
+.home-jobs-button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 12px;
+  font-size: 0.84rem;
+}
+
+.home-empty {
+  margin: 0;
+  padding: 18px 0;
+  color: var(--muted);
+}
+
+.notebook-list {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: stretch;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-left: 8px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 18px rgba(21, 37, 35, 0.07);
+  backdrop-filter: blur(14px) saturate(118%);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.row[data-open-job],
+.row[data-open-section] {
+  cursor: pointer;
+}
+
+.row[data-open-job]:hover,
+.row[data-open-section]:hover {
+  border-color: #95b8ac;
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+.row-main {
+  min-width: 0;
+}
+
+.row h2,
+.row h3 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.row p {
+  margin: 3px 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+  align-items: start;
+}
+
+.small-button {
+  min-width: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(248, 251, 249, 0.7);
+  color: var(--ink);
+  font-weight: 800;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.measure-row {
+  grid-template-columns: auto 1fr auto;
+  border-left-color: var(--blue);
+}
+
+.measure-number {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  min-height: 58px;
+  border: 1px solid #b9d2c8;
+  border-radius: 8px;
+  color: var(--accent-strong);
+  background: #e8f4ef;
+  font-weight: 900;
+}
+
+.coords {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(86px, 1fr));
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.coord {
+  padding: 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: rgba(246, 249, 247, 0.64);
+  font-variant-numeric: tabular-nums;
+}
+
+.coord span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.chip {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(10px);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.empty-state {
+  display: grid;
+  gap: 12px;
+  place-items: center;
+  min-height: 42vh;
+  padding: 24px;
+  text-align: center;
+  border: 1px dashed #9db8ac;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.empty-state h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.empty-state.instrument-backdrop {
+  place-items: start;
+  align-content: center;
+  min-height: 58vh;
+  padding: 32px;
+  text-align: left;
+  border-style: solid;
+  border-color: #7ba99a;
+  background:
+    linear-gradient(90deg, rgba(9, 59, 58, 0.96) 0%, rgba(9, 59, 58, 0.78) 48%, rgba(9, 59, 58, 0.16) 100%),
+    url("./leica-ts16.jpg") center / cover;
+}
+
+.empty-state.instrument-backdrop h2,
+.empty-state.instrument-backdrop p {
+  max-width: 390px;
+  color: #ffffff;
+}
+
+.empty-state.instrument-backdrop p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.action-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 30;
+  width: min(1180px, 100%);
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px max(10px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: rgba(242, 246, 244, 0.74);
+  box-shadow: 0 -12px 28px rgba(21, 37, 35, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(20px) saturate(130%);
+}
+
+.primary,
+.secondary,
+.danger,
+.tool-button {
+  padding: 0 16px;
+  border-radius: 6px;
+  font-weight: 900;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.primary {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 5px 0 var(--accent-strong);
+}
+
+.primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--accent-strong);
+}
+
+.primary:hover,
+.danger:hover {
+  filter: brightness(1.05);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(38, 107, 135, 0.45);
+  outline-offset: 2px;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(38, 107, 135, 0.12);
+}
+
+.secondary {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--paper-strong);
+}
+
+.action-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  min-width: 0;
+}
+
+.action-bar > .action-main:only-child,
+.action-main > .primary:only-child {
+  grid-column: 1 / -1;
+}
+
+.action-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.tool-button {
+  min-width: 56px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  font-size: 0.78rem;
+  font-weight: 900;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.tool-button:active {
+  transform: scale(0.96);
+}
+
+.danger {
+  color: #fff;
+  background: var(--danger);
+}
+
+dialog {
+  width: min(760px, calc(100% - 24px));
+  max-height: calc(100vh - 28px);
+  border: 0;
+  border-radius: 10px;
+  padding: 0;
+  background: transparent;
+}
+
+dialog::backdrop {
+  background: rgba(11, 29, 27, 0.44);
+  backdrop-filter: blur(5px);
+}
+
+.dialog-card {
+  display: grid;
+  gap: 14px;
+  max-height: calc(100vh - 28px);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(242, 246, 244, 0.82);
+  box-shadow: 0 22px 64px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(22px) saturate(128%);
+  overflow: auto;
+}
+
+dialog[open] .dialog-card {
+  animation: dialog-enter 180ms ease both;
+}
+
+.dialog-card header,
+.dialog-card footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.dialog-card h2 {
+  margin: 0;
+}
+
+.dialog-card footer {
+  justify-content: end;
+  flex-wrap: wrap;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field.wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    grid-template-columns: 48px minmax(0, 1fr) 104px;
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .topbar h1 {
+    font-size: 1.3rem;
+  }
+
+  .field-grid,
+  .coords {
+    grid-template-columns: 1fr;
+  }
+
+  .row,
+  .measure-row {
+    grid-template-columns: 1fr;
+  }
+
+  .row-actions {
+    width: 100%;
+  }
+
+  .row-actions button {
+    flex: 1;
+  }
+
+  .empty-state.instrument-backdrop {
+    min-height: 50vh;
+    padding: 24px;
+    background-position: 63% center;
+  }
+
+  .home-hero {
+    min-height: 270px;
+    padding: 26px 14px;
+    background-position: 63% center;
+  }
+
+  .summary-item {
+    min-height: 82px;
+    padding: 11px;
+  }
+
+  .summary-item strong {
+    font-size: 1.45rem;
+  }
+
+  .section-heading {
+    align-items: start;
+  }
+
+  .action-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .action-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tool-button {
+    width: 100%;
+  }
+}
+
+@keyframes material-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-progress {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(270%);
+  }
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (hover: hover) {
+  .icon-button:hover,
+  .small-button:hover,
+  .secondary:hover {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84), 0 7px 16px rgba(21, 37, 35, 0.1);
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media screen {
+  :root[data-theme="dark"] .app-shell {
+    background: rgba(16, 27, 26, 0.72);
+  }
+
+  :root[data-theme="dark"] .topbar,
+  :root[data-theme="dark"] .action-bar {
+    background: rgba(16, 27, 26, 0.76);
+  }
+
+  :root[data-theme="dark"] .search-panel,
+  :root[data-theme="dark"] .icon-button,
+  :root[data-theme="dark"] .row,
+  :root[data-theme="dark"] .chip,
+  :root[data-theme="dark"] .secondary,
+  :root[data-theme="dark"] .empty-state {
+    background: rgba(23, 39, 37, 0.72);
+  }
+
+  :root[data-theme="dark"] .search-panel input,
+  :root[data-theme="dark"] .field input,
+  :root[data-theme="dark"] .field textarea,
+  :root[data-theme="dark"] .small-button,
+  :root[data-theme="dark"] .coord {
+    background: rgba(8, 20, 19, 0.74);
+  }
+
+  :root[data-theme="dark"] .measure-number {
+    background: #15342f;
+    border-color: #3f7669;
+  }
+
+  :root[data-theme="dark"] .empty-state.instrument-backdrop {
+    background:
+      linear-gradient(90deg, rgba(7, 36, 35, 0.97) 0%, rgba(7, 36, 35, 0.78) 48%, rgba(7, 36, 35, 0.14) 100%),
+      url("./leica-ts16.jpg") center / cover;
+  }
+
+  :root[data-theme="dark"] .home-hero {
+    background:
+      linear-gradient(90deg, rgba(5, 35, 34, 0.97) 0%, rgba(5, 35, 34, 0.8) 45%, rgba(5, 35, 34, 0.18) 100%),
+      url("./leica-ts16.jpg") center / cover;
+  }
+
+  :root[data-theme="dark"] .summary-item {
+    border-color: rgba(72, 106, 98, 0.8);
+    background: rgba(23, 39, 37, 0.72);
+    box-shadow: inset 0 1px 0 rgba(219, 255, 244, 0.07), 0 8px 20px rgba(0, 0, 0, 0.16);
+  }
+
+  :root[data-theme="dark"] .tool-button {
+    background: rgba(23, 39, 37, 0.72);
+  }
+
+  :root[data-theme="dark"] .summary-item strong {
+    color: #9be0c7;
+  }
+
+  :root[data-theme="dark"] .dialog-card {
+    background: rgba(16, 27, 26, 0.84);
+  }
+
+  @media (hover: hover) {
+    :root[data-theme="dark"] .icon-button:hover,
+    :root[data-theme="dark"] .small-button:hover,
+    :root[data-theme="dark"] .secondary:hover {
+      background: rgba(38, 63, 58, 0.92);
+      box-shadow: inset 0 1px 0 rgba(219, 255, 244, 0.08), 0 7px 18px rgba(0, 0, 0, 0.18);
+    }
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .app-shell > :not(.content),
+  .content > :not(.print-report) {
+    display: none !important;
+  }
+
+  .app-shell {
+    display: block;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .print-report {
+    color: #111;
+    font-size: 11pt;
+  }
+
+  .print-report h1 {
+    margin: 0 0 8px;
+  }
+
+  .print-report h2 {
+    margin: 22px 0 8px;
+    border-bottom: 1px solid #111;
+  }
+
+  .print-report table {
+    width: 100%;
+    border-collapse: collapse;
+    page-break-inside: auto;
+  }
+
+  .print-report th,
+  .print-report td {
+    padding: 5px;
+    border: 1px solid #333;
+    text-align: left;
+    vertical-align: top;
+  }
+}

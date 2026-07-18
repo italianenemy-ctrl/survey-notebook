@@ -1,0 +1,149 @@
+{
+  "surveyNotebookBackup": "v1",
+  "exportedAt": "2026-07-12T16:00:00.000Z",
+  "job": {
+    "id": "job-test-10",
+    "name": "Prova Rilievo Blocco 520",
+    "operator": "Daniele",
+    "notes": "Test import 10 punti",
+    "createdAt": "2026-07-12T08:00:00.000Z",
+    "sections": [
+      {
+        "id": "section-001",
+        "name": "Murata SX",
+        "notes": "Controllo iniziale",
+        "createdAt": "2026-07-12T08:05:00.000Z",
+        "measures": [
+          {
+            "id": "measure-001",
+            "number": 1,
+            "description": "Ordinata 145 superiore",
+            "x": "12001.100",
+            "y": "3000.500",
+            "z": "8500.200",
+            "mainValue": "8500.200",
+            "notes": "",
+            "operator": "Daniele",
+            "createdAt": "2026-07-12T08:10:00.000Z"
+          },
+          {
+            "id": "measure-002",
+            "number": 2,
+            "description": "Baglio 22",
+            "x": "12002.250",
+            "y": "3001.200",
+            "z": "8500.450",
+            "mainValue": "8500.450",
+            "notes": "OK",
+            "operator": "Daniele",
+            "createdAt": "2026-07-12T08:11:00.000Z"
+          },
+          {
+            "id": "measure-003",
+            "number": 3,
+            "description": "Longherone L3",
+            "x": "12003.800",
+            "y": "3002.600",
+            "z": "8500.900",
+            "mainValue": "8500.900",
+            "notes": "",
+            "operator": "Daniele",
+            "createdAt": "2026-07-12T08:12:00.000Z"
+          },
+          {
+            "id": "measure-004",
+            "number": 4,
+            "description": "Fasciame esterno",
+            "x": "12005.100",
+            "y": "3003.400",
+            "z": "8501.100",
+            "mainValue": "8501.100",
+            "notes": "Da verificare",
+            "operator": "Daniele",
+            "createdAt": "2026-07-12T08:13:00.000Z"
+          },
+          {
+            "id": "measure-005",
+            "number": 5,
+            "description": "Murata alta",
+            "x": "12006.500",
+            "y": "3004.000",
+            "z": "8501.350",
+            "mainValue": "8501.350",
+            "notes": "",
+            "operator": "Daniele",
+            "createdAt": "2026-07-12T08:14:00.000Z"
+          }
+        ]
+      },
+      {
+        "id": "section-002",
+        "name": "Paratia P03",
+        "notes": "",
+        "createdAt": "2026-07-12T08:20:00.000Z",
+        "measures": [
+          {
+            "id": "measure-006",
+            "number": 1,
+            "description": "Centro paratia",
+            "x": "12100.100",
+            "y": "3100.500",
+            "z": "8600.200",
+            "mainValue": "8600.200",
+            "notes": "",
+            "operator": "Daniele",
+            "createdAt": "2026-07-12T08:21:00.000Z"
+          },
+          {
+            "id": "measure-007",
+            "number": 2,
+            "description": "Anguilla inferiore",
+            "x": "12102.300",
+            "y": "3101.700",
+            "z": "8600.600",
+            "mainValue": "8600.600",
+            "notes": "OK",
+            "operator": "Daniele",
+            "createdAt": "2026-07-12T08:22:00.000Z"
+          },
+          {
+            "id": "measure-008",
+            "number": 3,
+            "description": "Profilo laterale",
+            "x": "12104.500",
+            "y": "3102.900",
+            "z": "8601.000",
+            "mainValue": "8601.000",
+            "notes": "",
+            "operator": "Daniele",
+            "createdAt": "2026-07-12T08:23:00.000Z"
+          },
+          {
+            "id": "measure-009",
+            "number": 4,
+            "description": "Controllo quota",
+            "x": "12106.700",
+            "y": "3104.100",
+            "z": "8601.400",
+            "mainValue": "8601.400",
+            "notes": "",
+            "operator": "Daniele",
+            "createdAt": "2026-07-12T08:24:00.000Z"
+          },
+          {
+            "id": "measure-010",
+            "number": 5,
+            "description": "Punto finale",
+            "x": "12108.900",
+            "y": "3105.300",
+            "z": "8601.800",
+            "mainValue": "8601.800",
+            "notes": "Fine rilievo",
+            "operator": "Daniele",
+            "createdAt": "2026-07-12T08:25:00.000Z"
+          }
+        ]
+      }
+    ]
+  }
+}

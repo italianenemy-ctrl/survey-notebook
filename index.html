@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f4c4b">
+    <title>Survey Notebook</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <section class="splash-screen" id="splashScreen" role="button" tabindex="0" aria-label="Apri Survey Notebook">
+      <div class="splash-copy">
+        <p>Survey Notebook</p>
+        <h1>Taccuino rilievi</h1>
+        <span>by Romano Developing</span>
+        <i class="splash-progress" aria-hidden="true"></i>
+      </div>
+    </section>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="icon-button" id="backButton" type="button" aria-label="Indietro" title="Indietro">‹</button>
+        <div>
+          <p class="eyebrow" id="viewLabel">Taccuino rilievi</p>
+          <h1 id="screenTitle">Survey Notebook</h1>
+          <p class="maker-credit">Romano Dev+</p>
+        </div>
+        <button class="icon-button" id="searchButton" type="button" aria-label="Cerca" title="Cerca">⌕</button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Attiva modalita scura" title="Attiva modalita scura"><span class="theme-icon" aria-hidden="true"></span></button>
+      </header>
+
+      <section class="search-panel" id="searchPanel" hidden>
+        <input id="searchInput" type="search" placeholder="Cerca giornata, sezione, misura o nota">
+      </section>
+
+      <main id="app" class="content" aria-live="polite"></main>
+
+      <nav class="action-bar" id="actionBar"></nav>
+    </div>
+
+    <dialog id="editorDialog">
+      <form method="dialog" class="dialog-card" id="editorForm">
+        <header>
+          <h2 id="dialogTitle">Nuovo</h2>
+          <button class="icon-button" value="cancel" type="submit" aria-label="Chiudi">×</button>
+        </header>
+        <div id="dialogFields" class="field-grid"></div>
+        <footer>
+          <button class="secondary" value="cancel" type="submit">Annulla</button>
+          <button class="primary" id="saveDialogButton" value="default" type="submit">Salva</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <template id="printTemplate">
+      <article class="print-report"></article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
